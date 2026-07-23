@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segmentações de Marketing — Temas & Serviços Tray</title>
+  <!-- Fonte Inter & Ícones Tabler -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    :root {
+      --bg-primary: #0A0F1D;
+      --bg-surface: #111827;
+      --bg-card: #1F2937;
+      --bg-card-hover: #374151;
+      
+      --tray-blue: #0050FF;
+      --tray-blue-hover: #1A62FF;
+      --tray-blue-glow: rgba(0, 80, 255, 0.25);
+      
+      --text-primary: #F9FAFB;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-color-focus: #3B82F6;
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .wrap { 
+      width: 100%;
+      max-width: 1200px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Hero Section */
+    .hero { 
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+    }
+    
+    .hero h1 { 
+      font-size: 24px; 
+      font-weight: 700; 
+      color: var(--text-primary); 
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 i {
+      color: var(--tray-blue);
+      background: rgba(0, 80, 255, 0.15);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      font-size: 22px;
+    }
+
+    .hero p { 
+      font-size: 14px; 
+      color: var(--text-secondary); 
+      margin-top: 6px;
+    }
+
+    /* Cards de Estatísticas */
+    .stats { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 12px; 
+      margin-bottom: 2rem; 
+    }
+
+    .stat { 
+      background: var(--bg-card); 
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); 
+      padding: 16px 18px; 
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-n { 
+      font-size: 28px; 
+      font-weight: 700; 
+      color: var(--text-primary); 
+      line-height: 1;
+    }
+
+    .stat-l { 
+      font-size: 12px; 
+      font-weight: 500;
+      color: var(--text-secondary); 
+      margin-top: 6px; 
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Filtros Customizados */
+    .filters { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 12px; 
+      margin-bottom: 1.5rem; 
+      align-items: center; 
+      background: rgba(255, 255, 255, 0.02);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filters label { 
+      font-size: 12px; 
+      font-weight: 600;
+      color: var(--text-secondary); 
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select, input[type=text] { 
+      font-family: inherit;
+      font-size: 13px; 
+      padding: 8px 14px; 
+      border: 1px solid var(--border-color); 
+      border-radius: var(--radius-sm); 
+      background-color: var(--bg-card); 
+      color: var(--text-primary); 
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%9CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 32px;
+    }
+
+    select option {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    input[type=text] { 
+      width: 240px; 
+    }
+
+    select:focus, input[type=text]:focus {
+      border-color: var(--tray-blue);
+      box-shadow: 0 0 0 3px var(--tray-blue-glow);
+    }
+
+    /* Tabela */
+    .table-wrap { 
+      overflow-x: auto; 
+      border: 1px solid var(--border-color); 
+      border-radius: var(--radius-md); 
+      background: var(--bg-surface);
+    }
+
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      font-size: 13px; 
+      text-align: left;
+    }
+
+    thead th { 
+      background: var(--bg-card); 
+      color: var(--text-secondary); 
+      font-weight: 600; 
+      font-size: 11px; 
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 16px; 
+      border-bottom: 1px solid var(--border-color); 
+      white-space: nowrap; 
+    }
+
+    tbody tr { 
+      border-bottom: 1px solid var(--border-color); 
+      transition: background 0.15s ease; 
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+    tbody td { 
+      padding: 12px 16px; 
+      color: var(--text-primary); 
+      vertical-align: middle; 
+      line-height: 1.5; 
+    }
+
+    .num { 
+      font-size: 12px; 
+      color: var(--text-muted); 
+      font-weight: 600; 
+      font-family: 'JetBrains Mono', monospace;
+      min-width: 32px; 
+    }
+
+    .seg-name { font-weight: 600; color: #FFFFFF; font-size: 13.5px; }
+    .seg-desc { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+    /* Badges Elegantes */
+    .badge { 
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px; 
+      font-weight: 600; 
+      padding: 4px 10px; 
+      border-radius: 99px; 
+      white-space: nowrap; 
+    }
+
+    .badge-tema { 
+      background: rgba(99, 102, 241, 0.15); 
+      color: #A5B4FC; 
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    
+    .badge-servico { 
+      background: rgba(16, 185, 129, 0.15); 
+      color: #6EE7B7; 
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    
+    .badge-ambos { 
+      background: rgba(245, 158, 11, 0.15); 
+      color: #FCD34D; 
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .tag-pill { 
+      display: inline-block; 
+      font-size: 11px; 
+      padding: 4px 8px; 
+      border-radius: 6px; 
+      background: rgba(255, 255, 255, 0.05); 
+      border: 1px solid rgba(255, 255, 255, 0.1); 
+      color: #60A5FA; 
+      font-family: 'JetBrains Mono', monospace; 
+      white-space: nowrap; 
+    }
+
+    .dado { font-size: 12px; color: var(--text-secondary); }
+
+    .empty { 
+      text-align: center; 
+      padding: 3rem; 
+      color: var(--text-muted); 
+      font-size: 14px; 
+    }
+
+    /* Paginação */
+    .pag { 
+      display: flex; 
+      gap: 12px; 
+      align-items: center; 
+      justify-content: space-between; 
+      margin-top: 1.5rem; 
+      font-size: 13px; 
+      color: var(--text-secondary); 
+    }
+
+    .pag-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pag button { 
+      font-family: inherit;
+      font-size: 12px; 
+      font-weight: 500;
+      padding: 6px 14px; 
+      border: 1px solid var(--border-color); 
+      border-radius: var(--radius-sm); 
+      background: var(--bg-card); 
+      color: var(--text-primary); 
+      cursor: pointer; 
+      transition: all 0.2s ease;
+    }
+
+    .pag button:hover:not(:disabled) {
+      background: var(--tray-blue);
+      border-color: var(--tray-blue);
+      color: #FFF;
+    }
+
+    .pag button:disabled { 
+      opacity: 0.3; 
+      cursor: not-allowed; 
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">  
+  <div class="hero">    
+    <h1><i class="ti ti-tags" aria-hidden="true"></i> Segmentações de Marketing — Temas & Serviços Tray</h1>    
+    <p>150 segmentações estratégicas para e-mail marketing com tags sugeridas para o ActiveCampaign</p>  
+  </div>
+
+  <div class="stats" id="statsBar">    
+    <div class="stat"><div class="stat-n" id="s-total">150</div><div class="stat-l">Segmentações totais</div></div>    
+    <div class="stat"><div class="stat-n" id="s-tema" style="color:#A5B4FC">—</div><div class="stat-l">Foco em temas</div></div>    
+    <div class="stat"><div class="stat-n" id="s-serv" style="color:#6EE7B7">—</div><div class="stat-l">Foco em serviços</div></div>    
+    <div class="stat"><div class="stat-n" id="s-amb" style="color:#FCD34D">—</div><div class="stat-l">Temas + serviços</div></div>  
+  </div>
+
+  <div class="filters">    
+    <div class="filter-group">
+      <label>Tipo:</label>    
+      <select id="fTipo">      
+        <option value="">Todos os tipos</option>      
+        <option value="Tema">Tema</option>      
+        <option value="Serviço">Serviço</option>      
+        <option value="Tema + Serviço">Tema + Serviço</option>    
+      </select>    
+    </div>
+
+    <div class="filter-group">
+      <label>Dado usado:</label>    
+      <select id="fDado">      
+        <option value="">Todos os dados</option>      
+        <option value="GMV">GMV</option>      
+        <option value="Tema">Tipo de tema</option>      
+        <option value="Serviço">Serviços contratados</option>      
+        <option value="Plano">Plano</option>      
+        <option value="Pageviews">Pageviews/Visitas</option>      
+        <option value="Carrinho">Carrinho</option>      
+        <option value="Idade">Idade da loja</option>      
+        <option value="Segmento">Segmento/Atividade</option>      
+        <option value="Banner">Banners</option>      
+        <option value="Produto">Produtos</option>      
+        <option value="Origem">Origem</option>    
+      </select>    
+    </div>
+
+    <div class="filter-group" style="margin-left: auto;">
+      <input type="text" id="fBusca" placeholder="🔍 Buscar segmentação...">  
+    </div>
+  </div>
+
+  <div class="table-wrap">    
+    <table>      
+      <thead>        
+        <tr>          
+          <th>#</th>          
+          <th>Segmentação</th>          
+          <th>Tipo de comunicação</th>          
+          <th>Dado(s) usado(s)</th>          
+          <th>Tag ActiveCampaign</th>        
+        </tr>      
+      </thead>      
+      <tbody id="tbody"></tbody>    
+    </table>    
+    <div id="emptyMsg" class="empty" style="display:none">Nenhuma segmentação encontrada para os filtros selecionados.</div>  
+  </div>  
+
+  <div class="pag">    
+    <span id="pageInfo"></span>    
+    <div class="pag-controls">
+      <button id="btnPrev" onclick="changePage(-1)">← Anterior</button>    
+      <button id="btnNext" onclick="changePage(1)">Próxima →</button>  
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  // ── TEMA (foco em venda de temas pagos) ──────────────────────────────────
+  {n:1, nome:"Loja com tema grátis ativa há mais de 30 dias", desc:"Usa tema free e tem tempo suficiente para avaliar uma upgrade visual.", tipo:"Tema", dados:"Tipo de tema, Idade da loja", tag:"tema|usa-gratis|30d+"},
+  {n:2, nome:"Loja com tema grátis e GMV > R$5.000/mês", desc:"Volume expressivo vendendo com tema free — potencial para aumentar conversão com tema pago.", tipo:"Tema", dados:"Tipo de tema, GMV", tag:"tema|usa-gratis|gmv-alto"},
+  {n:3, nome:"Loja com tema grátis e mais de 500 visitas/mês", desc:"Tráfego relevante sem investimento em design profissional.", tipo:"Tema", dados:"Tipo de tema, Pageviews/Visitas", tag:"tema|usa-gratis|trafego-medio"},
+  {n:4, nome:"Loja com tema grátis e mais de 100 produtos cadastrados", desc:"Catálogo grande que se beneficiaria de melhor vitrine.", tipo:"Tema", dados:"Tipo de tema, Produtos", tag:"tema|usa-gratis|catalogo-grande"},
+  {n:5, nome:"Loja com tema grátis e taxa de abandono de carrinho > 60%", desc:"Alta taxa de abandono pode indicar problema de layout/UX — tema pago pode ajudar.", tipo:"Tema", dados:"Tipo de tema, Carrinho", tag:"tema|usa-gratis|abandono-alto"},
+  {n:6, nome:"Loja com tema grátis no segmento de moda", desc:"Moda é altamente visual — conversão de tema pago é alta neste segmento.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-moda"},
+  {n:7, nome:"Loja com tema grátis no segmento de cosméticos e beleza", desc:"Beleza exige apresentação sofisticada — tema pago faz diferença.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-beleza"},
+  {n:8, nome:"Loja com tema grátis no segmento de eletrônicos", desc:"Eletrônicos compram por confiança visual — tema profissional aumenta credibilidade.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-eletro"},
+  {n:9, nome:"Loja com tema grátis no segmento de alimentos e bebidas", desc:"Nicho com crescimento pós-pandemia que demanda identidade visual forte.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-food"},
+  {n:10, nome:"Loja com tema grátis no segmento de casa e decoração", desc:"Decoração é 100% visual — um tema pago pode dobrar a conversão.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-deco"},
+  {n:11, nome:"Loja com tema pago expirado há mais de 60 dias", desc:"Loja que já valorizou tema pago mas está sem ele — reativação de compra.", tipo:"Tema", dados:"Tipo de tema, Datas dos pagamentos", tag:"tema|pago-expirado|60d+"},
+  {n:12, nome:"Loja com tema pago expirado há mais de 90 dias", desc:"Urgência maior de reativação — loja operando com tema desatualizado.", tipo:"Tema", dados:"Tipo de tema, Datas dos pagamentos", tag:"tema|pago-expirado|90d+"},
+  {n:13, nome:"Loja que nunca contratou tema pago e está em plano Pro ou superior", desc:"Plano premium mas ainda sem tema pago — momento ideal para upsell.", tipo:"Tema", dados:"Tipo de tema, Plano", tag:"tema|nunca-pago|plano-pro+"},
+  {n:14, nome:"Loja com tema pago há mais de 12 meses (upgrade de versão)", desc:"Tem pago, mas há muito tempo — pode estar desatualizado visualmente.", tipo:"Tema", dados:"Tipo de tema, Datas dos pagamentos", tag:"tema|pago-antigo|12m+"},
+  {n:15, nome:"Loja com tema pago e GMV crescente (upsell de tema premium)", desc:"Crescimento constante justifica tema mais avançado.", tipo:"Tema", dados:"Tipo de tema, GMV", tag:"tema|pago-ativo|gmv-crescendo"},
+  {n:16, nome:"Loja nova (menos de 60 dias) com tema grátis", desc:"Logo no início — ideal para apresentar os temas pagos como investimento inicial.", tipo:"Tema", dados:"Tipo de tema, Idade da loja", tag:"tema|nova|usa-gratis"},
+  {n:17, nome:"Loja com tema grátis e plano anual ativo", desc:"Comprometeu-se com a plataforma anualmente mas não com a identidade visual.", tipo:"Tema", dados:"Tipo de tema, Plano", tag:"tema|usa-gratis|plano-anual"},
+  {n:18, nome:"Loja com tema grátis sem nenhuma venda no mês anterior", desc:"Zero pedidos — pode ser problema de conversão resolvível com tema pago.", tipo:"Tema", dados:"Tipo de tema, GMV", tag:"tema|usa-gratis|sem-vendas"},
+  {n:19, nome:"Loja em implantação com tema grátis", desc:"Ainda em setup — momento perfeito para apresentar temas pagos antes de lançar.", tipo:"Tema", dados:"Tipo de tema, Status interno", tag:"tema|implantacao|usa-gratis"},
+  {n:20, nome:"Loja com tema grátis e mais de 1.000 pageviews/mês", desc:"Alto tráfego sem investimento em visual — enorme potencial de conversão perdido.", tipo:"Tema", dados:"Tipo de tema, Pageviews/Visitas", tag:"tema|usa-gratis|pageviews-alto"},
+  {n:21, nome:"Loja com tema grátis e sem banners ativos", desc:"Sem banners = sem vitrine promocional — tema pago geralmente tem banners melhores.", tipo:"Tema", dados:"Tipo de tema, Banners", tag:"tema|usa-gratis|sem-banner"},
+  {n:22, nome:"Loja com tema grátis e mais de 3 banners cadastrados mas inativos", desc:"Investiu em conteúdo visual mas não está aproveitando — pode ter dificuldade de uso.", tipo:"Tema", dados:"Tipo de tema, Banners", tag:"tema|usa-gratis|banner-inativo"},
+  {n:23, nome:"Loja com tema pago de concorrente (reaquisição)", desc:"Tem tema pago mas não da Tray — oportunidade de migração.", tipo:"Tema", dados:"Temas pagos contratados", tag:"tema|tema-externo|reaquiz"},
+  {n:24, nome:"Loja que tem mais de 1 tema pago contratado (cross-sell novo tema)", desc:"Já é cliente fiel de temas — incentivar a diversificar ou upgrade.", tipo:"Tema", dados:"Temas pagos contratados", tag:"tema|multi-tema|cross-sell"},
+  {n:25, nome:"Loja com alto GMV e tema grátis (oportunidade de conversão de alta prioridade)", desc:"Alta receita e ainda sem tema pago — ticket potencial muito alto.", tipo:"Tema", dados:"Tipo de tema, GMV", tag:"tema|usa-gratis|gmv-muito-alto"},
+  {n:26, nome:"Loja origem Bagy com tema grátis", desc:"Lojistas migrados da Bagy que ainda não investiram em tema Tray.", tipo:"Tema", dados:"Tipo de tema, Origem", tag:"tema|origem-bagy|usa-gratis"},
+  {n:27, nome:"Loja origem Bling com tema grátis", desc:"Lojistas integrados via Bling sem tema pago — mercado B2B.", tipo:"Tema", dados:"Tipo de tema, Origem", tag:"tema|origem-bling|usa-gratis"},
+  {n:28, nome:"Loja com tema grátis e plano mensal (menor comprometimento)", desc:"Plano mensal indica menor vínculo — tema pago pode aumentar retenção.", tipo:"Tema", dados:"Tipo de tema, Plano", tag:"tema|usa-gratis|plano-mensal"},
+  {n:29, nome:"Loja com tema grátis e alto valor de plano", desc:"Paga plano caro mas economiza no visual — dissonância que pode ser explorada.", tipo:"Tema", dados:"Tipo de tema, Plano", tag:"tema|usa-gratis|plano-alto-valor"},
+  {n:30, nome:"Loja com tema grátis no segmento pet", desc:"Pet é um dos segmentos de maior crescimento no e-commerce brasileiro.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-pet"},
+  {n:31, nome:"Loja com tema grátis no segmento esporte e lazer", desc:"Esporte demanda energia visual que tema grátis raramente entrega.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-esporte"},
+  {n:32, nome:"Loja com tema grátis no segmento saúde e farmácia", desc:"Confiança e credibilidade visual são essenciais neste segmento.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-saude"},
+  {n:33, nome:"Loja com tema grátis no segmento infantil e brinquedos", desc:"Apelo emocional visual é decisivo em compras para crianças.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-kids"},
+  {n:34, nome:"Loja com tema grátis no segmento automotivo", desc:"Setor técnico que se beneficia de layout especializado.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-auto"},
+  {n:35, nome:"Loja ativa há mais de 365 dias nunca comprou tema pago", desc:"Loja madura sem investimento visual — inércia que pode ser quebrada.", tipo:"Tema", dados:"Tipo de tema, Idade da loja", tag:"tema|nunca-pago|1ano+"},
+  // ── SERVIÇO (foco em venda de serviços) ───────────────────────────────────
+  {n:36, nome:"Loja sem nenhum serviço contratado e ativa há mais de 90 dias", desc:"Loja madura sem nenhum serviço adicional — oportunidade de cross-sell.", tipo:"Serviço", dados:"Serviços contratados, Idade da loja", tag:"servico|sem-servico|90d+"},
+  {n:37, nome:"Loja sem serviços e com GMV expressivo (> R$10.000/mês)", desc:"Loja grande sem otimização via serviços — potencial de crescimento com SEO, remarketing etc.", tipo:"Serviço", dados:"Serviços contratados, GMV", tag:"servico|sem-servico|gmv-10k+"},
+  {n:38, nome:"Loja com alto abandono de carrinho e sem serviço de recuperação", desc:"Taxa de abandono alta sem ferramenta de recuperação ativa.", tipo:"Serviço", dados:"Serviços contratados, Carrinho", tag:"servico|sem-recuperacao|abandono-alto"},
+  {n:39, nome:"Loja sem serviço de SEO e com muitos pageviews orgânicos", desc:"Já tem tráfego orgânico — SEO poderia multiplicar.", tipo:"Serviço", dados:"Serviços contratados, Pageviews/Visitas", tag:"servico|sem-seo|trafego-organico"},
+  {n:40, nome:"Loja sem serviço de análise/analytics e com alto volume de pedidos", desc:"Muitos pedidos sem ferramenta de análise de dados.", tipo:"Serviço", dados:"Serviços contratados, GMV", tag:"servico|sem-analytics|pedidos-altos"},
+  {n:41, nome:"Loja com 1 serviço contratado (cross-sell segundo serviço)", desc:"Já acreditou no ecossistema de serviços — hora de ampliar.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|1-servico|cross-sell"},
+  {n:42, nome:"Loja com serviço expirado há menos de 30 dias (reativação urgente)", desc:"Janela de reativação quente — cliente recente.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|expirado|30d-"},
+  {n:43, nome:"Loja com serviço expirado há 31-90 dias", desc:"Reativação com período de graça — lembrar valor entregue.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|expirado|31-90d"},
+  {n:44, nome:"Loja sem serviço e em plano Pro ou superior", desc:"Plano avançado sem serviços complementares — oportunidade clara.", tipo:"Serviço", dados:"Serviços contratados, Plano", tag:"servico|sem-servico|plano-pro+"},
+  {n:45, nome:"Loja origem Bagy sem serviços contratados", desc:"Lojistas Bagy ainda não explorando o ecossistema Tray de serviços.", tipo:"Serviço", dados:"Serviços contratados, Origem", tag:"servico|sem-servico|origem-bagy"},
+  {n:46, nome:"Loja com alto volume de produtos (>500) sem serviço de catálogo/feeds", desc:"Catálogo grande sem automação de feeds para marketplaces.", tipo:"Serviço", dados:"Serviços contratados, Produtos", tag:"servico|sem-feed|catalogo-grande"},
+  {n:47, nome:"Loja no segmento de moda sem serviço de personalização visual", desc:"Moda precisa de customização — serviços de layout e UX são essenciais.", tipo:"Serviço", dados:"Serviços contratados, Segmento/Atividade", tag:"servico|sem-visual|segmento-moda"},
+  {n:48, nome:"Loja sem serviço de integração com marketplace", desc:"Vende só na loja própria — marketplace poderia ampliar alcance.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-marketplace|integracao"},
+  {n:49, nome:"Loja sem serviço de chat/atendimento online", desc:"Sem ferramenta de atendimento em tempo real — perda de conversão.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-chat|atendimento"},
+  {n:50, nome:"Loja sem serviço de e-mail marketing integrado", desc:"Sem automação de e-mail — base de clientes não está sendo nutrida.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-email-mkt|automacao"},
+  {n:51, nome:"Loja com muitas visitas mas poucos pedidos e sem serviço de CRO", desc:"Problema de conversão identificável — serviço de otimização de conversão indicado.", tipo:"Serviço", dados:"Serviços contratados, Pageviews/Visitas, GMV", tag:"servico|sem-cro|conv-baixa"},
+  {n:52, nome:"Loja sem serviço de pagamento parcelado/antifraude", desc:"Vendas sem proteção antifraude — risco financeiro.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-antifraude|risco"},
+  {n:53, nome:"Loja no segmento de alimentos sem serviço de logística especial", desc:"Food delivery e logística refrigerada demandam parceiros específicos.", tipo:"Serviço", dados:"Serviços contratados, Segmento/Atividade", tag:"servico|sem-logistica|segmento-food"},
+  {n:54, nome:"Loja com alto GMV sem serviço de gestão financeira/ERP", desc:"Volume grande sem integração ERP — risco operacional.", tipo:"Serviço", dados:"Serviços contratados, GMV", tag:"servico|sem-erp|gmv-alto"},
+  {n:55, nome:"Loja sem serviço de avaliação de produtos (reviews)", desc:"Sem prova social — pode estar perdendo conversão.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-reviews|prova-social"},
+  {n:56, nome:"Loja nova (< 60 dias) sem nenhum serviço contratado", desc:"Recém-inaugurada — momento de apresentar o ecossistema completo.", tipo:"Serviço", dados:"Serviços contratados, Idade da loja", tag:"servico|nova|sem-servico"},
+  {n:57, nome:"Loja sem serviço de programa de fidelidade", desc:"Sem retenção de clientes — clientes não voltam por falta de incentivo.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-fidelidade|retencao"},
+  {n:58, nome:"Loja sem serviço de remarketing/retargeting", desc:"Tráfego que sai sem ser reimpactado — ROI de mídia abaixo do potencial.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-remarketing|midia"},
+  {n:59, nome:"Loja em plano anual sem serviços (upsell dentro do ciclo anual)", desc:"Comprometimento anual — bom momento para apresentar serviços com desconto.", tipo:"Serviço", dados:"Serviços contratados, Plano", tag:"servico|plano-anual|sem-servico"},
+  {n:60, nome:"Loja com muitos carrinhos abandonados e sem recuperação ativa", desc:"Abandono alto detectado + ausência de ferramenta — ROI imediato visível.", tipo:"Serviço", dados:"Serviços contratados, Carrinho", tag:"servico|carrinho-abandonado|sem-recuperacao"},
+  {n:61, nome:"Loja sem serviço de precificação inteligente/dinâmica", desc:"Sem ajuste automático de preços — perdendo competitividade.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-precificacao|competitividade"},
+  {n:62, nome:"Loja sem serviço de WhatsApp Business integrado", desc:"WhatsApp é o canal principal de vendas no Brasil — ausência é desvantagem.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-whatsapp|integracao"},
+  {n:63, nome:"Loja sem serviço de gestão de estoque integrado", desc:"Produtos cadastrados sem sincronização de estoque = risco de oversell.", tipo:"Serviço", dados:"Serviços contratados, Produtos", tag:"servico|sem-estoque|gestao"},
+  {n:64, nome:"Loja sem serviço de SEO técnico e com baixo pageviews", desc:"Pouco tráfego orgânico — SEO pode ser o diferencial.", tipo:"Serviço", dados:"Serviços contratados, Pageviews/Visitas", tag:"servico|sem-seo|trafego-baixo"},
+  {n:65, nome:"Loja no segmento farmácia/saúde sem serviço de compliance regulatório", desc:"Segmento regulado — serviços de adequação são essenciais.", tipo:"Serviço", dados:"Serviços contratados, Segmento/Atividade", tag:"servico|sem-compliance|segmento-saude"},
+  {n:66, nome:"Loja sem serviço de automação de marketing", desc:"Sem fluxos automáticos — está perdendo nutrição de leads e clientes.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-automacao|mkt"},
+  {n:67, nome:"Loja com alta visita mas sem serviço de personalização (IA)", desc:"Tráfego que poderia ser convertido com recomendações personalizadas.", tipo:"Serviço", dados:"Serviços contratados, Pageviews/Visitas", tag:"servico|sem-ia|personalizacao"},
+  {n:68, nome:"Loja sem serviço de cálculo de frete avançado", desc:"Frete é o principal motivo de abandono — otimização é prioritária.", tipo:"Serviço", dados:"Serviços contratados, Carrinho", tag:"servico|sem-frete|calculo"},
+  {n:69, nome:"Loja sem serviço de cupom/promoção avançado", desc:"Sem motor de promoções robusto — limitada em campanhas sazonais.", tipo:"Serviço", dados:"Serviços contratados", tag:"servico|sem-cupom|promocao"},
+  {n:70, nome:"Loja com ticket médio alto sem serviço de upsell/cross-sell no checkout", desc:"Ticket alto pode crescer ainda mais com sugestões no checkout.", tipo:"Serviço", dados:"Serviços contratados, GMV", tag:"servico|sem-upsell|checkout"},
+  // ── TEMA + SERVIÇO ────────────────────────────────────────────────────────
+  {n:71, nome:"Loja com tema grátis e sem nenhum serviço (máxima oportunidade)", desc:"Nunca comprou nada além do plano — abordagem consultiva completa.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados", tag:"tema+servico|gratis|sem-servico|full"},
+  {n:72, nome:"Loja nova com tema grátis e sem serviços (onboarding completo)", desc:"Primeiro contato com o ecossistema Tray — ideal para jornada de boas-vindas.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Idade da loja", tag:"tema+servico|nova|onboarding"},
+  {n:73, nome:"Loja em implantação (pré-inauguração) sem tema pago e sem serviços", desc:"Antes de lançar — oportunidade de influenciar decisões de setup.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Status interno", tag:"tema+servico|implantacao|pre-launch"},
+  {n:74, nome:"Loja com GMV zero e tema grátis (ativação prioritária)", desc:"Não vende nada — tema + serviço pode destravar o primeiro resultado.", tipo:"Tema + Serviço", dados:"Tipo de tema, GMV", tag:"tema+servico|gmv-zero|ativacao"},
+  {n:75, nome:"Loja com tema grátis, sem serviços e plano Pro+ (perfil premium sem produto)", desc:"Paga bem mas não aproveita o ecossistema — dissonância alta.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Plano", tag:"tema+servico|gratis|sem-servico|plano-pro+"},
+  {n:76, nome:"Loja com tema pago expirado e serviço também expirado (reativação dupla)", desc:"Dois produtos expirados — campanha de reativação com bundle.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Datas dos pagamentos", tag:"tema+servico|duplo-expirado|bundle"},
+  {n:77, nome:"Loja com tema grátis e apenas 1 serviço contratado (completar o kit)", desc:"Já investiu em um serviço — próximo passo é o tema pago.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados", tag:"tema+servico|gratis|1-servico"},
+  {n:78, nome:"Loja madura (> 1 ano) sem tema pago e sem serviços (inércia máxima)", desc:"Loja antiga que nunca evoluiu o setup — campanha de transformação.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Idade da loja", tag:"tema+servico|madura|sem-produto|1ano+"},
+  {n:79, nome:"Loja com alto abandono de carrinho, tema grátis e sem serviço de recuperação", desc:"Tripla oportunidade: layout, serviço de recuperação e automação.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Carrinho", tag:"tema+servico|abandono|full-gap"},
+  {n:80, nome:"Loja origem Bagy sem tema pago e sem serviços", desc:"Lojistas migrados que ainda não se engajaram com o portfólio Tray.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Origem", tag:"tema+servico|origem-bagy|sem-produto"},
+  {n:81, nome:"Loja no segmento moda com tema grátis e sem serviço de personalização", desc:"Moda exige os dois — visual e serviço de experiência personalizada.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Segmento/Atividade", tag:"tema+servico|moda|dupla-lacuna"},
+  {n:82, nome:"Loja com muitas visitas, tema grátis e sem serviço de CRO", desc:"Tráfego desperdiçado por falta de tema e ferramentas de conversão.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Pageviews/Visitas", tag:"tema+servico|trafego-alto|sem-cro"},
+  {n:83, nome:"Loja com produto único (niche store) com tema grátis e sem serviços", desc:"Lojas de nicho se destacam pela experiência — tema + serviço é diferencial total.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Produtos", tag:"tema+servico|nicho|produto-unico"},
+  {n:84, nome:"Loja com plano mensal e sem nenhum produto Tray (risco de churn)", desc:"Menor comprometimento + sem investimento = risco de cancelamento.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Plano", tag:"tema+servico|plano-mensal|churn-risco"},
+  {n:85, nome:"Loja com GMV alto e tema grátis e sem serviço de upsell/analytics", desc:"Crescendo mas sem estrutura — combo de tema + analytics pode acelerar.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, GMV", tag:"tema+servico|gmv-alto|sem-estrutura"},
+  {n:86, nome:"Loja no segmento pet com tema grátis e sem serviço", desc:"Pet shop online precisa de experiência visual + automação — dupla lacuna.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Segmento/Atividade", tag:"tema+servico|segmento-pet|dupla-lacuna"},
+  {n:87, nome:"Loja sem banners ativos, com tema grátis e sem serviços", desc:"Loja invisível — sem vitrine visual e sem ferramenta de atração.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Banners", tag:"tema+servico|sem-banner|dupla-lacuna"},
+  {n:88, nome:"Loja com muitos produtos cadastrados, tema grátis e sem serviço de feed", desc:"Catálogo grande precisando de vitrine e distribuição.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Produtos", tag:"tema+servico|catalogo|sem-feed"},
+  {n:89, nome:"Loja com tema pago mas sem nenhum serviço (só tema)", desc:"Investiu no visual mas não nos serviços — próximo passo natural.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados", tag:"tema+servico|tem-tema|sem-servico"},
+  {n:90, nome:"Loja com serviço ativo mas sem tema pago (só serviço)", desc:"Investiu em serviço mas não no visual — complementar a experiência.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados", tag:"tema+servico|sem-tema|tem-servico"},
+  {n:91, nome:"Loja de alto ticket médio com tema grátis (confiança visual crítica)", desc:"Produto caro vendido com layout grátis — barreira de credibilidade alta.", tipo:"Tema + Serviço", dados:"Tipo de tema, GMV", tag:"tema+servico|ticket-alto|usa-gratis"},
+  {n:92, nome:"Loja com baixo pageviews e tema grátis (precisa de tráfego + visual)", desc:"Pouco tráfego e sem visual profissional — combo de SEO + tema.", tipo:"Tema + Serviço", dados:"Tipo de tema, Pageviews/Visitas", tag:"tema+servico|trafego-baixo|usa-gratis"},
+  {n:93, nome:"Loja no segmento beleza com tema grátis e sem serviço de avaliações", desc:"Reviews são decisivos em beleza — tema + reviews = conversão.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Segmento/Atividade", tag:"tema+servico|beleza|sem-reviews"},
+  {n:94, nome:"Loja que nunca abriu uma loja virtual antes (primeira experiência)", desc:"Empreendedor de primeira viagem — precisa de orientação completa.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Idade da loja", tag:"tema+servico|primeiro-negocio|completo"},
+  {n:95, nome:"Loja com vários banners cadastrados e ativos mas com tema grátis", desc:"Esforço em conteúdo visual sendo desperdiçado por tema limitado.", tipo:"Tema + Serviço", dados:"Tipo de tema, Banners", tag:"tema+servico|banners-ativos|usa-gratis"},
+  // ── SEGMENTAÇÕES COMPORTAMENTAIS E AVANÇADAS ──────────────────────────────
+  {n:96, nome:"Loja com crescimento de GMV > 20% MoM e sem produto adicional", desc:"Crescimento acelerado sem suporte — risco de platô por falta de estrutura.", tipo:"Tema + Serviço", dados:"GMV", tag:"comportamental|crescimento-rapido|sem-produto"},
+  {n:97, nome:"Loja com queda de GMV > 20% MoM (resgate com produto)", desc:"Queda de receita — produto pode reativar a performance.", tipo:"Serviço", dados:"GMV", tag:"comportamental|queda-gmv|resgate"},
+  {n:98, nome:"Loja com queda de pageviews > 30% no último mês", desc:"Menos tráfego — pode indicar problema de SEO ou posicionamento.", tipo:"Serviço", dados:"Pageviews/Visitas", tag:"comportamental|queda-trafego|seo"},
+  {n:99, nome:"Loja com pico de pageviews mas baixa conversão em pedidos", desc:"Tráfego muito maior que vendas — problema de conversão.", tipo:"Tema + Serviço", dados:"Pageviews/Visitas, GMV", tag:"comportamental|trafego-sem-conv|cro"},
+  {n:100, nome:"Loja com alto volume de carrinhos mas poucos pedidos finalizados", desc:"Carrinhos criados mas não convertidos — sinal de problema no checkout.", tipo:"Serviço", dados:"Carrinho, GMV", tag:"comportamental|carrinho-sem-conv|checkout"},
+  {n:101, nome:"Loja com muitos produtos inativos (sem atualização de catálogo)", desc:"Catálogo desatualizado — pode precisar de serviço de gestão.", tipo:"Serviço", dados:"Produtos", tag:"comportamental|catalogo-desatualizado|gestao"},
+  {n:102, nome:"Loja que ativou há mais de 6 meses mas nunca teve pedido", desc:"Loja ativa sem nenhuma venda — intervenção consultiva urgente.", tipo:"Tema + Serviço", dados:"GMV, Idade da loja", tag:"comportamental|ativa-sem-venda|6m+"},
+  {n:103, nome:"Loja que teve pedidos no passado mas está há 60+ dias sem vender", desc:"Parou de vender — campanha de reengajamento.", tipo:"Tema + Serviço", dados:"GMV, Datas dos pagamentos", tag:"comportamental|parou-de-vender|reengajamento"},
+  {n:104, nome:"Loja com renovação de plano anual se aproximando (janela de upsell)", desc:"Renovação = momento de decisão — ideal para apresentar upgrades.", tipo:"Tema + Serviço", dados:"Plano, Periodicidade plano", tag:"ciclo-vida|renovacao|upsell-janela"},
+  {n:105, nome:"Loja que migrou de plano mensal para anual recentemente", desc:"Comprometimento crescente — momento de aprofundar o relacionamento.", tipo:"Tema + Serviço", dados:"Plano, Periodicidade plano", tag:"ciclo-vida|upgrade-plano|aprofundamento"},
+  {n:106, nome:"Loja ativa há exatamente 30 dias (milestone de 1 mês)", desc:"Marco do primeiro mês — oportunidade de check-in e apresentação de produtos.", tipo:"Tema + Serviço", dados:"Idade da loja", tag:"ciclo-vida|1-mes|milestone"},
+  {n:107, nome:"Loja ativa há exatamente 90 dias (milestone trimestral)", desc:"Três meses de operação — revisão de performance e oportunidade de produto.", tipo:"Tema + Serviço", dados:"Idade da loja", tag:"ciclo-vida|3-meses|milestone"},
+  {n:108, nome:"Loja ativa há exatamente 180 dias (milestone semestral)", desc:"Meio ano de loja — review de maturidade e upgrade consultivo.", tipo:"Tema + Serviço", dados:"Idade da loja", tag:"ciclo-vida|6-meses|milestone"},
+  {n:109, nome:"Loja ativa há exatamente 365 dias (aniversário de 1 ano)", desc:"Aniversário da loja — campanha especial com oferta personalizada.", tipo:"Tema + Serviço", dados:"Data da ativação da loja", tag:"ciclo-vida|1-ano|aniversario"},
+  {n:110, nome:"Loja que teve seu maior GMV histórico no mês anterior", desc:"Mês recorde — ideal para reforçar estrutura com produtos.", tipo:"Tema + Serviço", dados:"GMV", tag:"comportamental|recorde-gmv|expansao"},
+  {n:111, nome:"Loja com tema pago mas baixo GMV (tema não está convertendo)", desc:"Tem tema pago mas não está vendendo — pode precisar de serviço de CRO.", tipo:"Serviço", dados:"Tipo de tema, GMV", tag:"comportamental|tema-pago|gmv-baixo"},
+  {n:112, nome:"Loja com serviço contratado mas GMV estagnado", desc:"Tem serviço mas não está crescendo — pode precisar de revisão da estratégia.", tipo:"Tema + Serviço", dados:"Serviços contratados, GMV", tag:"comportamental|servico|gmv-estagnado"},
+  {n:113, nome:"Loja com alto número de banners cadastrados (mais de 10)", desc:"Investimento alto em conteúdo visual — perfil propenso a tema pago.", tipo:"Tema", dados:"Banners", tag:"comportamental|banners-muitos|propensao-tema"},
+  {n:114, nome:"Loja com todos os banners cadastrados inativos", desc:"Criou banners mas não ativou — possível dificuldade técnica ou abandono.", tipo:"Tema + Serviço", dados:"Banners", tag:"comportamental|banner-desativado|suporte"},
+  {n:115, nome:"Loja sem nenhum banner cadastrado e tema grátis", desc:"Zero esforço visual — loja em estado mais básico possível.", tipo:"Tema", dados:"Tipo de tema, Banners", tag:"comportamental|sem-banner|sem-tema|estado-basico"},
+  {n:116, nome:"Loja com mais de 1.000 produtos cadastrados", desc:"Operação grande que exige tema e serviços de catálogo robustos.", tipo:"Tema + Serviço", dados:"Produtos", tag:"comportamental|mega-catalogo|1k+"},
+  {n:117, nome:"Loja com menos de 10 produtos cadastrados e tema grátis", desc:"Loja muito pequena — acompanhar para expandir quando crescer.", tipo:"Tema", dados:"Tipo de tema, Produtos", tag:"comportamental|micro-loja|poucos-produtos"},
+  {n:118, nome:"Loja com plano de maior valor sem nenhum produto adicional", desc:"Plano top mas sem produto Tray — dissonância que deve ser explorada.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, Plano", tag:"comportamental|plano-top|sem-produto-adicional"},
+  {n:119, nome:"Loja com múltiplos serviços contratados (cliente engajado — upsell de tema)", desc:"Já é heavy user de serviços — tema pago é o próximo passo natural.", tipo:"Tema", dados:"Serviços contratados, Tipo de tema", tag:"comportamental|multi-servico|upsell-tema"},
+  {n:120, nome:"Loja que comprou tema pago nos últimos 7 dias (onboarding de novo comprador)", desc:"Acabou de comprar — jornada de sucesso pós-venda e apresentar serviços.", tipo:"Serviço", dados:"Temas pagos contratados, Datas dos pagamentos", tag:"pos-venda|tema-recente|7d|onboarding"},
+  {n:121, nome:"Loja que comprou serviço nos últimos 7 dias (cross-sell de tema)", desc:"Acabou de contratar serviço — momento de apresentar tema pago.", tipo:"Tema", dados:"Serviços contratados", tag:"pos-venda|servico-recente|7d|cross-sell"},
+  {n:122, nome:"Loja de segmento B2B (atacado/distribuidor) sem serviço de tabela de preços", desc:"B2B precisa de pricing por perfil — serviço essencial.", tipo:"Serviço", dados:"Serviços contratados, Segmento/Atividade", tag:"b2b|sem-tabela-preco|distribuidores"},
+  {n:123, nome:"Loja do segmento dropshipping sem serviço de integração com fornecedor", desc:"Dropshipping depende de automação de fornecedores — lacuna crítica.", tipo:"Serviço", dados:"Serviços contratados, Segmento/Atividade", tag:"segmento|dropshipping|sem-integracao"},
+  {n:124, nome:"Loja com alto GMV no mês de novembro (Black Friday preparação)", desc:"Sazonalidade de Black Friday — preparar tema e serviços com antecedência.", tipo:"Tema + Serviço", dados:"GMV", tag:"sazonal|black-friday|preparacao"},
+  {n:125, nome:"Loja ativa no segmento de livros/educação sem tema especializado", desc:"Educação tem design próprio — tema específico pode gerar diferencial.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-edu"},
+  {n:126, nome:"Loja com ticket médio > R$500 sem serviço de parcelamento avançado", desc:"Produto caro sem parcelamento facilitado — barreira de compra alta.", tipo:"Serviço", dados:"Serviços contratados, GMV", tag:"servico|ticket-alto|sem-parcelamento"},
+  {n:127, nome:"Loja de serviços (não vende produto físico) com tema de produto genérico", desc:"Loja de serviços precisa de tema adaptado ao modelo de negócio.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|servicos|tema-inadequado"},
+  {n:128, nome:"Loja que nunca cadastrou banners e tem GMV alto", desc:"Vendendo bem sem vitrine visual — tema pago com banners pode ampliar resultado.", tipo:"Tema", dados:"Banners, GMV", tag:"tema|gmv-alto|sem-banner"},
+  {n:129, nome:"Loja com plano mensal há mais de 6 meses (incentivo para migrar para anual)", desc:"Já está há tempo na plataforma mensalmente — migração anual + bundle.", tipo:"Tema + Serviço", dados:"Plano, Periodicidade plano, Idade da loja", tag:"plano|mensal-antigo|migracao-anual"},
+  {n:130, nome:"Loja com tema grátis e sem produtos no mês anterior", desc:"Loja parada sem produtos novos e sem tema pago — ativação urgente.", tipo:"Tema + Serviço", dados:"Tipo de tema, Produtos", tag:"comportamental|sem-produto-novo|inativo"},
+  {n:131, nome:"Loja com visitas crescentes mas GMV estagnado", desc:"Mais pessoas entrando mas não comprando — UX/tema pode ser o problema.", tipo:"Tema + Serviço", dados:"Pageviews/Visitas, GMV", tag:"comportamental|trafego-cresce|gmv-estagna"},
+  {n:132, nome:"Loja com alta taxa de rejeição (pageviews altos, carrinhos baixos)", desc:"Visitantes não ficam na loja — tema pode melhorar a primeira impressão.", tipo:"Tema", dados:"Pageviews/Visitas, Carrinho", tag:"comportamental|rejeicao-alta|tema"},
+  {n:133, nome:"Loja que comprou tema pago mas nunca contratou serviço (30 dias pós-tema)", desc:"Trinta dias após tema — janela para introduzir o primeiro serviço.", tipo:"Serviço", dados:"Temas pagos contratados, Serviços contratados, Datas dos pagamentos", tag:"pos-venda|tema|30d|primeiro-servico"},
+  {n:134, nome:"Loja com visitas muito abaixo da média do segmento", desc:"Benchmarking de segmento — oportunidade de serviço de SEO e marketing.", tipo:"Serviço", dados:"Pageviews/Visitas, Segmento/Atividade", tag:"benchmark|trafego-abaixo|segmento"},
+  {n:135, nome:"Loja com GMV muito acima da média do segmento (winner — upsell premium)", desc:"Líder do segmento — perfil para produtos premium e consultoria.", tipo:"Tema + Serviço", dados:"GMV, Segmento/Atividade", tag:"benchmark|gmv-lider|premium"},
+  // ── SEGMENTAÇÕES ESTRATÉGICAS FINAIS ─────────────────────────────────────
+  {n:136, nome:"Clientes com tema pago + 3 ou mais serviços (top clientes — VIP)", desc:"Clientes mais engajados — programa de fidelidade e relacionamento VIP.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados", tag:"vip|full-cliente|top-engajamento"},
+  {n:137, nome:"Loja com alto potencial de GMV mas setup básico (gap opportunity)", desc:"Potencial detectado mas setup simples — apresentação consultiva.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, GMV", tag:"oportunidade|gap-alto|setup-basico"},
+  {n:138, nome:"Loja em risco de churn (plano mensal + sem produto + queda de GMV)", desc:"Três sinais de saída combinados — ação proativa de retenção urgente.", tipo:"Tema + Serviço", dados:"Plano, Tipo de tema, Serviços contratados, GMV", tag:"retencao|churn-risco|urgente"},
+  {n:139, nome:"Loja que cancelou serviço e ainda usa tema grátis (última chance de engajamento)", desc:"Já cancelou um produto — tentativa final de reengajamento.", tipo:"Tema + Serviço", dados:"Serviços contratados, Tipo de tema", tag:"retencao|servico-cancelado|tema-gratis"},
+  {n:140, nome:"Loja reativada após período inativo (welcome back)", desc:"Voltou depois de sumir — campanha de boas-vindas de retorno.", tipo:"Tema + Serviço", dados:"Status interno, Data da ativação da loja", tag:"retencao|welcome-back|reativada"},
+  {n:141, nome:"Loja com origem Tray nativa (base original — produto premium justificado)", desc:"Lojista que escolheu Tray diretamente — maior propensão a valorizar o ecossistema.", tipo:"Tema + Serviço", dados:"Origem", tag:"origem-tray|nativa|premium"},
+  {n:142, nome:"Loja sem pageviews no último mês (loja offline ou esquecida)", desc:"Zero visitas — a loja pode estar com problema ou abandonada.", tipo:"Tema + Serviço", dados:"Pageviews/Visitas", tag:"critico|sem-pageview|offline"},
+  {n:143, nome:"Loja com muitos produtos e poucos pedidos (problema de conversão grave)", desc:"Catálogo grande, poucas vendas — intervenção em tema e CRO.", tipo:"Tema + Serviço", dados:"Produtos, GMV", tag:"critico|catalogo|sem-conversao"},
+  {n:144, nome:"Loja com data de pagamento de tema próxima do vencimento (renovação)", desc:"Tema prestes a vencer — campanha de renovação com upgrade.", tipo:"Tema", dados:"Temas pagos contratados, Datas dos pagamentos", tag:"renovacao|tema|pre-vencimento"},
+  {n:145, nome:"Loja que comprou tema há menos de 7 dias (NPS e sucesso pós-venda)", desc:"Compra recente — pesquisa de satisfação e oferta de serviço complementar.", tipo:"Serviço", dados:"Temas pagos contratados, Datas dos pagamentos", tag:"pos-venda|tema-novo|nps|7d"},
+  {n:146, nome:"Loja sem nenhum dado de tráfego (analytics não configurado)", desc:"Sem dados de visita — pode indicar loja sem tracking ou inativa.", tipo:"Serviço", dados:"Pageviews/Visitas", tag:"critico|sem-analytics|configuracao"},
+  {n:147, nome:"Loja com GMV altíssimo (>R$50.000/mês) sem tema pago e sem serviços (prioridade máxima)", desc:"Receita enorme sem produto adicional — potencial de revenue altíssimo.", tipo:"Tema + Serviço", dados:"Tipo de tema, Serviços contratados, GMV", tag:"prioritario|gmv-50k+|full-gap"},
+  {n:148, nome:"Loja do segmento joalheria/luxo com tema grátis", desc:"Luxury exige apresentação impecável — tema grátis destrói credibilidade.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-luxo"},
+  {n:149, nome:"Loja com dados completos e alto GMV (perfil ideal para abordagem personalizada)", desc:"Loja com dados ricos e performance — comunicação 1:1 baseada em dados.", tipo:"Tema + Serviço", dados:"GMV, Pageviews/Visitas, Carrinho, Produtos", tag:"perfil-completo|dados-ricos|personalizacao"},
+  {n:150, nome:"Loja do segmento tecnologia/SaaS vendendo via Tray sem tema técnico", desc:"Tech store precisa de tema que transmita inovação e confiança.", tipo:"Tema", dados:"Tipo de tema, Segmento/Atividade", tag:"tema|usa-gratis|segmento-tech"},
+];
+
+const PER_PAGE = 15;
+let page = 1;
+let filtered = [...DATA];
+
+function badge(tipo) {  
+  if (tipo === "Tema") return '<span class="badge badge-tema">Tema</span>';  
+  if (tipo === "Serviço") return '<span class="badge badge-servico">Serviço</span>';  
+  return '<span class="badge badge-ambos">Tema + Serviço</span>';
+}
+
+function updateStats() {  
+  document.getElementById('s-total').textContent = filtered.length;  
+  document.getElementById('s-tema').textContent = filtered.filter(d=>d.tipo==='Tema').length;  
+  document.getElementById('s-serv').textContent = filtered.filter(d=>d.tipo==='Serviço').length;  
+  document.getElementById('s-amb').textContent = filtered.filter(d=>d.tipo==='Tema + Serviço').length;
+}
+
+function render() {  
+  const tbody = document.getElementById('tbody');  
+  const empty = document.getElementById('emptyMsg');  
+  const total = filtered.length;  
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));  
+  if (page > pages) page = pages;
+
+  if (total === 0) {    
+    tbody.innerHTML = '';    
+    empty.style.display = 'block';  
+  } else {    
+    empty.style.display = 'none';    
+    const slice = filtered.slice((page-1)*PER_PAGE, page*PER_PAGE);    
+    tbody.innerHTML = slice.map(d => `      
+      <tr>        
+        <td class="num">${d.n}</td>        
+        <td>          
+          <div class="seg-name">${d.nome}</div>          
+          <div class="seg-desc">${d.desc}</div>        
+        </td>        
+        <td>${badge(d.tipo)}</td>        
+        <td class="dado">${d.dados}</td>        
+        <td><span class="tag-pill">${d.tag}</span></td>      
+      </tr>    
+    `).join('');  
+  }
+
+  document.getElementById('pageInfo').textContent = `Exibindo página ${page} de ${pages} (${total} registros)`;  
+  document.getElementById('btnPrev').disabled = page <= 1;  
+  document.getElementById('btnNext').disabled = page >= pages;  
+  updateStats();
+}
+
+function applyFilters() {  
+  const tipo = document.getElementById('fTipo').value;  
+  const dado = document.getElementById('fDado').value;  
+  const busca = document.getElementById('fBusca').value.toLowerCase();
+
+  filtered = DATA.filter(d => {    
+    if (tipo && d.tipo !== tipo) return false;    
+    if (dado && !d.dados.includes(dado)) return false;    
+    if (busca && !d.nome.toLowerCase().includes(busca) && !d.desc.toLowerCase().includes(busca) && !d.tag.toLowerCase().includes(busca)) return false;    
+    return true;  
+  });  
+  page = 1;  
+  render();
+}
+
+function changePage(dir) { 
+  page += dir; 
+  render(); 
+}
+
+document.getElementById('fTipo').addEventListener('change', applyFilters);
+document.getElementById('fDado').addEventListener('change', applyFilters);
+document.getElementById('fBusca').addEventListener('input', applyFilters);
+
+render();
+</script>
+
+</body>
+</html>
